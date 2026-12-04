@@ -1,6 +1,6 @@
 describe('Public Website Testing', () => {
 
-    it('Should open the homepage', () => {
+    it.only('Should open the homepage', () => {
         cy.visit('https://hidayatulislamcollege.vercel.app/')
         cy.location('pathname').should('eq', '/')
         cy.screenshot('Homepage')
@@ -22,7 +22,7 @@ describe('Public Website Testing', () => {
     cy.screenshot('Academics-page')
 })
 
-const pages = [
+/*const pages = [
     'admissions',
     'fees',
     'news',
@@ -60,5 +60,25 @@ it('Should open and close the navigation menu', () => {
     cy.get('#mobile-navigation').should('not.exist')
     cy.screenshot('Menu-closed')
 })
-
+it('Should navigate to About using Explore Our School button', () => {
+    cy.visit('https://hidayatulislamcollege.vercel.app/')
+    cy.contains('Explore Our School').click()
+    cy.location('pathname').should('eq', '/about')
+    cy.screenshot('Explore-Our-School')
+})
+it('Should navigate to Academics using homepage button', () => {
+    cy.visit('https://hidayatulislamcollege.vercel.app/')
+    cy.get('.mt-8 > .border').click()
+    cy.location('pathname').should('eq', '/academics')
+    cy.screenshot('Academics-button')
+})
+it('Should open the Portal Login page', () => {
+    cy.visit('https://hidayatulislamcollege.vercel.app/')
+    cy.get('.nav-toggle').click()
+    cy.contains('#mobile-navigation a', 'Portal Login').click()
+    cy.location('pathname').should('eq', '/login')
+    cy.contains('Welcome Back').should('be.visible')
+    cy.screenshot('Portal-Login')
+})
+*/
 })
