@@ -1,7 +1,7 @@
 const { defineConfig } = require("cypress");
 
 module.exports = defineConfig({
-
+scrollBehavior:'center',
   // General Cypress settings.
   e2e: {
 
